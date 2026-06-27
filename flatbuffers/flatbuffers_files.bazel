@@ -1,0 +1,11 @@
+exports_files([
+    "lua/flatbuffers.lua",
+    "lua/flatbuffers/binaryarray.lua",
+    "lua/flatbuffers/builder.lua",
+    "lua/flatbuffers/compat_5_1.lua",
+    "lua/flatbuffers/compat_5_3.lua",
+    "lua/flatbuffers/compat.lua",
+    "lua/flatbuffers/compat_luajit.lua",
+    "lua/flatbuffers/numTypes.lua",
+    "lua/flatbuffers/view.lua",
+])

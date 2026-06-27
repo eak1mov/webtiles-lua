@@ -1,0 +1,76 @@
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+filegroup(
+    name = "webtiles",
+    srcs = [
+        "webtiles.lua",
+        "webtiles_basic.lua",
+    ] + glob(["webtiles/**/*.lua"]),
+    visibility = ["//visibility:public"],
+)
+
+pkg_tar(
+    name = "pkg",
+    srcs = [
+        ":webtiles",
+        "//webtiles/fbs",
+    ],
+    package_dir = "webtiles-lua",
+    strip_prefix = ".",
+    visibility = ["//:__subpackages__"],
+)
+
+test_suite(
+    name = "tests",
+    tests = [
+        ":tests_lua",
+        ":tests_luajit",
+        ":tests_luajit_basic",
+    ],
+)
+
+sh_test(
+    name = "tests_lua",
+    srcs = ["@lua"],
+    args = ["$(location webtiles_test.lua)"],
+    data = [
+        "webtiles_test.lua",
+        ":webtiles",
+        "//flatbuffers",
+        "//testdata",
+        "//webtiles/fbs",
+        "@lua",
+    ],
+    env = {"LUA_PATH": "flatbuffers/?.lua;;"},
+)
+
+sh_test(
+    name = "tests_luajit",
+    srcs = ["@luajit//:bin/luajit"],
+    args = ["$(location webtiles_test.lua)"],
+    data = [
+        "webtiles_test.lua",
+        ":webtiles",
+        "//flatbuffers",
+        "//testdata",
+        "//webtiles/fbs",
+        "@luajit//:bin/luajit",
+    ],
+    env = {"LUA_PATH": "flatbuffers/?.lua;;"},
+)
+
+sh_test(
+    name = "tests_luajit_basic",
+    srcs = ["@luajit//:bin/luajit"],
+    args = ["$(location webtiles_basic_test.lua)"],
+    data = [
+        "webtiles_basic_test.lua",
+        ":webtiles",
+        "//flatbuffers",
+        "//testdata",
+        "//webtiles/fbs",
+        "@luajit//:bin/luajit",
+    ],
+    env = {"LUA_PATH": "flatbuffers/?.lua;;"},
+)

@@ -1,0 +1,36 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+
+FILES = [
+    "BlockType.lua",
+    "DenseLocations.lua",
+    "FileHeader.lua",
+    "Header.lua",
+    "HeaderSignature.lua",
+    "HeaderSize.lua",
+    "HeaderVersion.lua",
+    "IndexFormat.lua",
+    "IndexHeader.lua",
+    "IndexMagic.lua",
+    "LinkItem.lua",
+    "LocationItem.lua",
+    "Location.lua",
+    "ResponseParams.lua",
+    "SparseBlock.lua",
+    "SparseLocations.lua",
+]
+
+[
+    copy_file(
+        name = "copy_" + file,
+        src = "@webtiles//webtiles/fbs:{0}".format(file),
+        out = file,
+        visibility = ["//visibility:public"],
+    )
+    for file in FILES
+]
+
+filegroup(
+    name = "fbs",
+    srcs = FILES,
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,39 @@
+"""
+WebTiles: Modern Tile Storage Format
+"""
+
+module(
+    name = "webtiles-lua",
+    version = "0.3.0",
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.0", dev_dependency = True)
+bazel_dep(name = "lua", version = "5.4.6", dev_dependency = True)
+bazel_dep(name = "luajit", version = "2.1.0-beta3", dev_dependency = True)
+bazel_dep(name = "rules_pkg", version = "1.2.0", dev_dependency = True)
+bazel_dep(name = "rules_shell", version = "0.8.0", dev_dependency = True)
+
+bazel_dep(name = "webtiles")
+archive_override(
+    module_name = "webtiles",
+    integrity = "sha256-TBYw1L0T9DzYPPIWeJqsXTzWSIgfxr9ca649dS3d1k4=",
+    strip_prefix = "webtiles-spec-v0.3.0",
+    urls = ["https://github.com/eak1mov/webtiles/archive/refs/tags/spec-v0.3.0.tar.gz"],
+)
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "flatbuffers",
+    build_file = "//flatbuffers:flatbuffers_files.bazel",
+    integrity = "sha256-df+859Mvghi1+uyGri9jl8fKgQYF3HEN+pwUa5354+k=",
+    strip_prefix = "flatbuffers-25.2.10",
+    urls = ["https://github.com/google/flatbuffers/archive/v25.2.10.zip"],
+)
+
+http_archive(
+    name = "testdata_output",
+    build_file = "//testdata:testdata_files.bazel",
+    integrity = "sha256-7oJOd9HcO54a7uRERvwz8EtzZlBREZeSr5qkP5NbTCs=",
+    urls = ["https://github.com/eak1mov/libtiles-testdata/raw/refs/tags/wt-v0.3.0/testdata_output.tar.gz"],
+)
