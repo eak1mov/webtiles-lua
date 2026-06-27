@@ -1,9 +1,7 @@
 # webtiles-lua
 
-<!--
 [![License](https://img.shields.io/github/license/eak1mov/webtiles-lua)](https://github.com/eak1mov/webtiles-lua/blob/main/LICENSE)
-[![GitHub Repo](https://img.shields.io/github/stars/eak1mov/webtiles-lua)](https://github.com/eak1mov/webtiles-lua)
--->
+[![LuaRocks](https://img.shields.io/luarocks/v/eak1mov/webtiles)](https://luarocks.org/modules/eak1mov/webtiles)
 
 Lua implementation of [WebTiles](https://github.com/eak1mov/webtiles) tile storage format.
 
