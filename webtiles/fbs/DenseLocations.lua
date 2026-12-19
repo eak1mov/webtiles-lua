@@ -10,7 +10,6 @@
 
 --]]
 
-local __webtiles_fbs_Location = require('webtiles.fbs.Location')
 local flatbuffers = require('flatbuffers')
 
 local DenseLocations = {}
@@ -29,12 +28,10 @@ end
 function mt:Locations(j)
   local o = self.view:Offset(4)
   if o ~= 0 then
-    local x = self.view:Vector(o)
-    x = x + ((j-1) * 8)
-    local obj = __webtiles_fbs_Location.New()
-    obj:Init(self.view.bytes, x)
-    return obj
+    local a = self.view:Vector(o)
+    return self.view:Get(flatbuffers.N.Uint64, a + ((j-1) * 8))
   end
+  return 0
 end
 
 function mt:LocationsLength()
@@ -54,7 +51,7 @@ function DenseLocations.AddLocations(builder, locations)
 end
 
 function DenseLocations.StartLocationsVector(builder, numElems)
-  return builder:StartVector(8, numElems, 4)
+  return builder:StartVector(8, numElems, 8)
 end
 
 function DenseLocations.End(builder)

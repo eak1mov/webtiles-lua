@@ -43,7 +43,7 @@ local function readTileLocation(x, y, z, fileAccess)
     local indexHeader = header:IndexHeader(IndexHeader.New())
 
     assert(tonumber(fileHeader:Signature()) == HeaderSignature.Value)
-    assert(tonumber(fileHeader:Version()) == HeaderVersion.V02)
+    assert(tonumber(fileHeader:Version()) == HeaderVersion.V04)
     assert(tonumber(indexHeader:Format()) == IndexFormat.BasicPlain)
 
     assert(z <= tonumber(indexHeader:MaxZoom()))

@@ -219,7 +219,7 @@ local function querySparseLocations(block, tileId)
         end
     end
     local tile = findTile(block, tileId)
-    return tile:Location(Location.New())
+    return unpackLocationFbs(tile:Location(Location.New()))
 end
 
 local function queryDenseLocations(block, tileId)
@@ -229,9 +229,7 @@ local function queryDenseLocations(block, tileId)
     assert(denseLocations ~= nil, ERROR_INVALID_DATASET)
 
     local location = denseLocations:Locations(tileCode + 1)
-    assert(location ~= nil, ERROR_INVALID_DATASET)
-
-    return location
+    return unpackLocation(location)
 end
 
 local function queryBlock(block, tileId)
@@ -262,7 +260,7 @@ local function querySparseBlock(tileId, blockLevels, blockIdx, blockData)
 
     local block = SparseBlock.GetRootAsSparseBlock(blockData, 0)
 
-    return unpackLocationFbs(queryBlock(block, innerTileId))
+    return queryBlock(block, innerTileId)
 end
 
 local function querySparseFormat(tileId, blockLevels, rootLocation, indexAccess)
@@ -297,7 +295,7 @@ local function readTileLocation(x, y, z, fileAccess)
         error(ERROR_INVALID_FILE_FORMAT)
     end
     local headerVersion = fileHeader:Version()
-    if tonumber(headerVersion) ~= HeaderVersion.V02 then
+    if tonumber(headerVersion) ~= HeaderVersion.V04 then
         error(ERROR_INVALID_VERSION)
     end
 

@@ -12,8 +12,7 @@
 
 local HeaderVersion = {
   Invalid = 0,
-  V01 = 1,
-  V02 = 2,
+  V04 = 4,
 }
 
 return HeaderVersion
